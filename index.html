@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cilok Pejuang Rupiah<title></title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f6f6f6;
+        }
+
+        header {
+            background: #ff4d4d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero img {
+            width: 250px;
+            border-radius: 15px;
+        }
+
+        .menu {
+            padding: 20px;
+        }
+
+        .menu h2 {
+            text-align: center;
+        }
+
+        .item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .item h3 {
+            margin: 0;
+        }
+
+        .item button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* KERANJANG */
+        #keranjang-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            width: 270px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        #keranjang-items {
+            max-height: 170px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 4px 7px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CILOK MANTAP
+</header>
+
+<div class="hero">
+    <img src="cilok.jpg" alt="Cilok">
+    <img src="cilok1.jpg" alt="Cilok1">
+    <p>Makanan sederhana, rasa luar biasa!</p>
+</div>
+
+<div class="menu">
+    <h2>Daftar Menu</h2>
+
+    <div class="item">
+        <h3>Cilok Original</h3>
+        <p>Harga: Rp 5.000</p>
+        <button onclick="tambahKeranjang('Cilok Original', 5000)">+ Tambah</button>
+    </div>
+
+    <div class="item">
+        <h3>Cilok Bumbu Kacang</h3>
+        <p>Harga: Rp 7.000</p>
+        <button onclick="tambahKeranjang('Cilok Bumbu Kacang', 7000)">+ Tambah</button>
+    </div>
+
+    <div class="item">
+        <h3>Cilok Pedas</h3>
+        <p>Harga: Rp 8.000</p>
+        <button onclick="tambahKeranjang('Cilok Pedas', 8000)">+ Tambah</button>
+    </div>
+</div>
+
+<!-- KERANJANG -->
+<div id="keranjang-box">
+    <h3>🛒 Keranjang</h3>
+    <div id="keranjang-items"></div>
+    <div id="total">Total: Rp 0</div>
+</div>
+
+<footer>
+    &copy; 2025 Cilok Mantap 
+</footer>
+
+<script>
+    let keranjang = {};
+
+    function tambahKeranjang(nama, harga) {
+        if (!keranjang[nama]) {
+            keranjang[nama] = { qty: 1, harga: harga };
+        } else {
+            keranjang[nama].qty++;
+        }
+
+        updateKeranjang();
+    }
+
+    function hapusItem(nama) {
+        delete keranjang[nama];
+        updateKeranjang();
+    }
+
+    function updateKeranjang() {
+        let divKeranjang = document.getElementById("keranjang-items");
+        divKeranjang.innerHTML = "";
+        let total = 0;
+
+        for (let item in keranjang) {
+            let qty = keranjang[item].qty;
+            let harga = keranjang[item].harga;
+            total += qty * harga;
+
+            divKeranjang.innerHTML += `
+                <div class="cart-item">
+                    <span>${item} x${qty}<br>Rp ${qty * harga}</span>
+                    <button onclick="hapusItem('${item}')">❌</button>
+                </div>
+            `;
+        }
+
+        document.getElementById("total").innerText = "Total: Rp " + total;
+    }
+</script>
+
+</body>
+</html>
